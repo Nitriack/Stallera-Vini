@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARTA VINI - Il mio ristorante</title>
+  <style>
+    :root {
+      --primary: #B8860B;
+      --title-col: #4A0E0E;
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #222222;
+      --muted: #6E6A63;
+      --border: #E8E2D9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 2px solid var(--primary);
+      padding: 22px 16px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .rest-name {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    h1 {
+      margin: 4px 0 14px;
+      font-size: 1.65rem;
+      color: var(--title-col);
+      letter-spacing: 1px;
+    }
+    .controls {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 11px 15px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      outline: none;
+    }
+    #searchInput:focus {
+      border-color: var(--primary);
+      background: #FFF;
+    }
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 2px 2px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-btn.active {
+      background: var(--title-col);
+      color: #FFF;
+      border-color: var(--title-col);
+    }
+    main {
+      max-width: 820px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+    .category-section {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px 18px 10px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border: 1px solid var(--border);
+    }
+    .category-title {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--title-col);
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .region-title {
+      margin: 18px 0 8px;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .producer-group {
+      margin: 10px 0 14px 12px;
+    }
+    .producer-name {
+      font-weight: 700;
+      color: var(--title-col);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .wine-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 0 7px 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .wine-row:last-child { border-bottom: none; }
+    .wine-name {
+      font-weight: 500;
+      font-size: 0.98rem;
+    }
+    .wine-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge-year {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .wine-price {
+      font-weight: 700;
+      color: var(--title-col);
+      white-space: nowrap;
+      font-size: 1rem;
+    }
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 10px;
+      display: none;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 10px 16px 30px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="rest-name">Il mio ristorante</div>
+    <h1>CARTA VINI</h1>
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Cerca vino, produttore, vitigno o annata...">
+      <div class="cat-bar">
+        <button class="cat-btn active" data-cat="all">Tutti</button><button class="cat-btn" data-cat="Spumanti">Spumanti</button><button class="cat-btn" data-cat="Bianchi">Bianchi</button><button class="cat-btn" data-cat="Rosè">Rosè</button><button class="cat-btn" data-cat="Rossi">Rossi</button><button class="cat-btn" data-cat="Dolci">Dolci</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="category-section" data-cat="Spumanti">
+<h2 class="category-title">Spumanti</h2>
+<h3 class="region-title">Piemonte</h3>
+<div class="producer-group">
+<div class="producer-name">Coppo</div>
+<div class="wine-row" data-search="luigi coppo alta langa docg metodo classico pas dosé coppo 2022 pinot nero piemonte spumanti">  <div class="wine-info">    <div class="wine-name">Luigi Coppo Alta Langa DOCG Metodo Classico Pas Dosé</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Pinot Nero</span></div>  </div>  <div class="wine-price">€ 60,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Enrico Serafino</div>
+<div class="wine-row" data-search="oudeis alta langa docg metodo classico brut enrico serafino 2020 pinot nero, chardonnay piemonte spumanti">  <div class="wine-info">    <div class="wine-name">Oudeis Alta Langa DOCG Metodo Classico Brut</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Pinot Nero, Chardonnay</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+<div class="wine-row" data-search="oudeis rosé rosé de saignée alta langa docg metodo classico brut enrico serafino 2020 chardonnay, pinot nero piemonte spumanti">  <div class="wine-info">    <div class="wine-name">Oudeis Rosé Rosé de Saignée Alta Langa DOCG Metodo Classico Brut</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Chardonnay, Pinot Nero</span></div>  </div>  <div class="wine-price">€ 55,00</div></div>
+<div class="wine-row" data-search="parcellaire alta langa docg metodo classico extra brut enrico serafino 2020 pinot nero, chardonnay piemonte spumanti">  <div class="wine-info">    <div class="wine-name">Parcellaire Alta Langa DOCG Metodo Classico Extra Brut</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Pinot Nero, Chardonnay</span></div>  </div>  <div class="wine-price">€ 60,00</div></div>
+<div class="wine-row" data-search="zero alta langa docg metodo classico riserva pas dosé blanc de noir enrico serafino 2019 pinot nero piemonte spumanti">  <div class="wine-info">    <div class="wine-name">Zero Alta Langa DOCG Metodo Classico Riserva Pas Dosé Blanc de Noir</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Pinot Nero</span></div>  </div>  <div class="wine-price">€ 90,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Marchesi Alfieri</div>
+<div class="wine-row" data-search="m.classico extra brut blanc de noirs marchesi alfieri 2019 pinot nero piemonte spumanti">  <div class="wine-info">    <div class="wine-name">M.Classico Extra Brut Blanc de noirs</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Pinot Nero</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Marco Capra</div>
+<div class="wine-row" data-search="sei tremenda alta langa docg metodo classico brut marco capra s.a. chardonnay, pinot nero piemonte spumanti">  <div class="wine-info">    <div class="wine-name">Sei Tremenda Alta Langa DOCG Metodo Classico Brut</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Chardonnay, Pinot Nero</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Parusso</div>
+<div class="wine-row" data-search="metodo classico extra brut blanc de noirs rosé parusso s.a. nebbiolo piemonte spumanti">  <div class="wine-info">    <div class="wine-name">Metodo Classico Extra Brut Blanc de noirs rosé</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 60,00</div></div>
+</div>
+<h3 class="region-title">Lombardia</h3>
+<div class="producer-group">
+<div class="producer-name">Camillucci</div>
+<div class="wine-row" data-search="anthologie noir franciacorta docg extra brut blanc de noir camillucci 2019 pinot nero lombardia spumanti">  <div class="wine-info">    <div class="wine-name">Anthologie Noir Franciacorta DOCG Extra Brut Blanc de Noir</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Pinot Nero</span></div>  </div>  <div class="wine-price">€ 55,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Mosnel</div>
+<div class="wine-row" data-search="franciacorta docg brut mosnel s.a. chardonnay, pinot nero, pinot bianco lombardia spumanti">  <div class="wine-info">    <div class="wine-name">Franciacorta DOCG Brut</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Chardonnay, Pinot Nero, Pinot Bianco</span></div>  </div>  <div class="wine-price">€ 42,00</div></div>
+<div class="wine-row" data-search="franciacorta docg brut nature mosnel s.a. chardonnay, pinot nero, pinot bianco lombardia spumanti">  <div class="wine-info">    <div class="wine-name">Franciacorta DOCG Brut Nature</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Chardonnay, Pinot Nero, Pinot Bianco</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+<div class="wine-row" data-search="franciacorta docg brut rosé mosnel s.a. pinot nero, chardonnay, pinot bianco lombardia spumanti">  <div class="wine-info">    <div class="wine-name">Franciacorta DOCG Brut Rosé</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Pinot Nero, Chardonnay, Pinot Bianco</span></div>  </div>  <div class="wine-price">€ 55,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Uberti</div>
+<div class="wine-row" data-search="francesco i extra brut uberti s.a. chardonnay, pinot bianco, pinot nero lombardia spumanti">  <div class="wine-info">    <div class="wine-name">Francesco I Extra Brut</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Chardonnay, Pinot Bianco, Pinot Nero</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+<div class="wine-row" data-search="magnificentia franciacorta saten brut blanc de blancs uberti 2021 chardonnay lombardia spumanti">  <div class="wine-info">    <div class="wine-name">Magnificentia Franciacorta Saten Brut Blanc de Blancs</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 70,00</div></div>
+<div class="wine-row" data-search="quinque franciacorta cuvée 5 vendemmie extra brut blanc de blancs uberti s.a. chardonnay lombardia spumanti">  <div class="wine-info">    <div class="wine-name">Quinque Franciacorta Cuvée 5 Vendemmie Extra Brut Blanc de Blancs</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 120,00</div></div>
+</div>
+<h3 class="region-title">Trentino Alto Adige</h3>
+<div class="producer-group">
+<div class="producer-name">Rotari</div>
+<div class="wine-row" data-search="alpe regis trento doc extra brut rotari 2018 chardonnay trentino alto adige spumanti">  <div class="wine-info">    <div class="wine-name">Alpe Regis Trento DOC Extra Brut</div>    <div class="wine-meta"><span class="badge-year">2018</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+<div class="wine-row" data-search="alpe regis trento doc brut rotari 2021 chardonnay trentino alto adige spumanti">  <div class="wine-info">    <div class="wine-name">Alpe Regis Trento DOC Brut</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 48,00</div></div>
+<div class="wine-row" data-search="alpe regis trento doc brut rosé rotari 2019 chardonnay, pinot nero trentino alto adige spumanti">  <div class="wine-info">    <div class="wine-name">Alpe Regis Trento DOC Brut Rosé</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Chardonnay, Pinot Nero</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+<div class="wine-row" data-search="alpe regis trento doc pas dosé rotari 2018 chardonnay trentino alto adige spumanti">  <div class="wine-info">    <div class="wine-name">Alpe Regis Trento DOC Pas Dosé</div>    <div class="wine-meta"><span class="badge-year">2018</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 52,00</div></div>
+</div>
+<h3 class="region-title">Veneto</h3>
+<div class="producer-group">
+<div class="producer-name">Ruggeri</div>
+<div class="wine-row" data-search="giall’oro ruggeri s.a.  veneto spumanti">  <div class="wine-info">    <div class="wine-name">Giall’Oro</div>    <div class="wine-meta"><span class="badge-year">s.a.</span></div>  </div>  <div class="wine-price">€ 22,00</div></div>
+<div class="wine-row" data-search="cartizze valdobbiadene superiore dry ruggeri 2025  veneto spumanti">  <div class="wine-info">    <div class="wine-name">Cartizze Valdobbiadene Superiore Dry</div>    <div class="wine-meta"><span class="badge-year">2025</span></div>  </div>  <div class="wine-price">€ 40,00</div></div>
+</div>
+<h3 class="region-title">Champagne</h3>
+<div class="producer-group">
+<div class="producer-name">Deutz</div>
+<div class="wine-row" data-search="brut classic deutz s.a. pinot nero, chardonnay, meunier champagne spumanti">  <div class="wine-info">    <div class="wine-name">Brut Classic</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Pinot Nero, Chardonnay, Meunier</span></div>  </div>  <div class="wine-price">€ 80,00</div></div>
+<div class="wine-row" data-search="rosé brut deutz s.a. pinot nero, chardonnay, meunier champagne spumanti">  <div class="wine-info">    <div class="wine-name">Rosé Brut</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Pinot Nero, Chardonnay, Meunier</span></div>  </div>  <div class="wine-price">€ 120,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Jacquesson</div>
+<div class="wine-row" data-search="cuvée n° 748 extra brut jacquesson s.a. chardonnay, meunier, pinot nero champagne spumanti">  <div class="wine-info">    <div class="wine-name">Cuvée n° 748 extra brut</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Chardonnay, Meunier, Pinot Nero</span></div>  </div>  <div class="wine-price">€ 140,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Laherte Freres</div>
+<div class="wine-row" data-search="blanc de blancs nature laherte freres s.a. chardonnay champagne spumanti">  <div class="wine-info">    <div class="wine-name">Blanc de Blancs Nature</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 100,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Lallier</div>
+<div class="wine-row" data-search="ro 21 brut lallier s.a. pinot nero, chardonnay champagne spumanti">  <div class="wine-info">    <div class="wine-name">RO 21 Brut</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Pinot Nero, Chardonnay</span></div>  </div>  <div class="wine-price">€ 90,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Lamiable</div>
+<div class="wine-row" data-search="lapie-lamiable brut lamiable s.a. pinot nero, chardonnay champagne spumanti">  <div class="wine-info">    <div class="wine-name">Lapie-Lamiable Brut</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Pinot Nero, Chardonnay</span></div>  </div>  <div class="wine-price">€ 60,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">R.Pouillon</div>
+<div class="wine-row" data-search="grand vallé extra brut r.pouillon s.a. pinot nero, meunier, chardonnay champagne spumanti">  <div class="wine-info">    <div class="wine-name">Grand Vallé Extra Brut</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Pinot Nero, Meunier, Chardonnay</span></div>  </div>  <div class="wine-price">€ 100,00</div></div>
+</div>
+</section><section class="category-section" data-cat="Bianchi">
+<h2 class="category-title">Bianchi</h2>
+<h3 class="region-title">Val d&#x27;Aosta</h3>
+<div class="producer-group">
+<div class="producer-name">Elio Ottin</div>
+<div class="wine-row" data-search="petit arvin elio ottin 2023  val d&#x27;aosta bianchi">  <div class="wine-info">    <div class="wine-name">Petit Arvin</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 42,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">La Plantze</div>
+<div class="wine-row" data-search="ferox la plantze 2023 sauvignon val d&#x27;aosta bianchi">  <div class="wine-info">    <div class="wine-name">Ferox</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Sauvignon</span></div>  </div>  <div class="wine-price">€ 42,00</div></div>
+</div>
+<h3 class="region-title">Piemonte</h3>
+<div class="producer-group">
+<div class="producer-name">Antoniolo</div>
+<div class="wine-row" data-search="erbaluce di caluso antoniolo 2024  piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Erbaluce di Caluso</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 25,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Castello di Uviglie</div>
+<div class="wine-row" data-search="genevieve castello di uviglie 2021 chardonnay piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Genevieve</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 75,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Coppo</div>
+<div class="wine-row" data-search="gavi la rocca coppo 2024 cortese piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Gavi La Rocca</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Cortese</span></div>  </div>  <div class="wine-price">€ 30,00</div></div>
+<div class="wine-row" data-search="monteriolo coppo 2023 chardonnay piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Monteriolo</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 70,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">G. Barbero</div>
+<div class="wine-row" data-search="roero arneis g. barbero 2024 arneis piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Roero Arneis</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Arneis</span></div>  </div>  <div class="wine-price">€ 22,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">G.Barbero</div>
+<div class="wine-row" data-search="langhe favorita g.barbero 2024  piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Langhe Favorita</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 21,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">M. Correggia</div>
+<div class="wine-row" data-search="roero arneis m. correggia 2024 arneis piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Roero Arneis</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Arneis</span></div>  </div>  <div class="wine-price">€ 25,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Marchesi di Barolo</div>
+<div class="wine-row" data-search="gavi del comune di gavi marchesi di barolo 2024 cortese piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Gavi del comune di Gavi</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Cortese</span></div>  </div>  <div class="wine-price">€ 25,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Rocche dei Manzoni</div>
+<div class="wine-row" data-search="l’angelica rocche dei manzoni 2022 chardonnay piemonte bianchi">  <div class="wine-info">    <div class="wine-name">L’Angelica</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Vigne Marina Coppi</div>
+<div class="wine-row" data-search="fausto vigne marina coppi 2022 timorasso piemonte bianchi">  <div class="wine-info">    <div class="wine-name">Fausto</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Timorasso</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+</div>
+<h3 class="region-title">Lombardia</h3>
+<div class="producer-group">
+<div class="producer-name">P. Cadore</div>
+<div class="wine-row" data-search="lugana doc p. cadore 2024 sauvignon lombardia bianchi">  <div class="wine-info">    <div class="wine-name">Lugana DOC</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Sauvignon</span></div>  </div>  <div class="wine-price">€ 21,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Ten. Le Fracce</div>
+<div class="wine-row" data-search="levriere oltrepo’ pavese doc ten. le fracce 2024 pinot grigio lombardia bianchi">  <div class="wine-info">    <div class="wine-name">Levriere Oltrepo’ Pavese DOC</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Pinot Grigio</span></div>  </div>  <div class="wine-price">€ 24,00</div></div>
+<div class="wine-row" data-search="landó oltrepo’ pavese doc ten. le fracce 2019 riesling lombardia bianchi">  <div class="wine-info">    <div class="wine-name">Landó Oltrepo’ Pavese DOC</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Riesling</span></div>  </div>  <div class="wine-price">€ 27,00</div></div>
+</div>
+<h3 class="region-title">Trentino Alto Adige</h3>
+<div class="producer-group">
+<div class="producer-name">Falkenstein</div>
+<div class="wine-row" data-search="pinot bianco falkenstein 2022  trentino alto adige bianchi">  <div class="wine-info">    <div class="wine-name">Pinot Bianco</div>    <div class="wine-meta"><span class="badge-year">2022</span></div>  </div>  <div class="wine-price">€ 35,00</div></div>
+<div class="wine-row" data-search="gewürztraminer falkenstein 2023  trentino alto adige bianchi">  <div class="wine-info">    <div class="wine-name">Gewürztraminer</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 40,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Hofstätter</div>
+<div class="wine-row" data-search="pinot grigio hofstätter 2025  trentino alto adige bianchi">  <div class="wine-info">    <div class="wine-name">Pinot Grigio</div>    <div class="wine-meta"><span class="badge-year">2025</span></div>  </div>  <div class="wine-price">€ 25,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Manincor</div>
+<div class="wine-row" data-search="la contessa terlaner manincor 2023 pinot bianco, chardonnay, sauvignon trentino alto adige bianchi">  <div class="wine-info">    <div class="wine-name">La Contessa Terlaner</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Pinot Bianco, Chardonnay, Sauvignon</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">San Leonardo</div>
+<div class="wine-row" data-search="vette vigneti delle dolomiti san leonardo 2025 sauvignon trentino alto adige bianchi">  <div class="wine-info">    <div class="wine-name">Vette Vigneti delle Dolomiti</div>    <div class="wine-meta"><span class="badge-year">2025</span> · <span class="grape">Sauvignon</span></div>  </div>  <div class="wine-price">€ 25,00</div></div>
+<div class="wine-row" data-search="riesling vigneti delle dolomiti san leonardo 2022  trentino alto adige bianchi">  <div class="wine-info">    <div class="wine-name">Riesling Vigneti delle Dolomiti</div>    <div class="wine-meta"><span class="badge-year">2022</span></div>  </div>  <div class="wine-price">€ 55,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Tenuta Schweitzer</div>
+<div class="wine-row" data-search="chardonnay riserva tschaupp tenuta schweitzer 2021  trentino alto adige bianchi">  <div class="wine-info">    <div class="wine-name">Chardonnay Riserva Tschaupp</div>    <div class="wine-meta"><span class="badge-year">2021</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<h3 class="region-title">Veneto</h3>
+<div class="producer-group">
+<div class="producer-name">Maculan</div>
+<div class="wine-row" data-search="valvolpara maculan 2023 vespaiolo veneto bianchi">  <div class="wine-info">    <div class="wine-name">Valvolpara</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Vespaiolo</span></div>  </div>  <div class="wine-price">€ 38,00</div></div>
+<div class="wine-row" data-search="ferrata maculan 2023 chardonnay veneto bianchi">  <div class="wine-info">    <div class="wine-name">Ferrata</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<h3 class="region-title">Friuli Venezia Giulia</h3>
+<div class="producer-group">
+<div class="producer-name">Còrmons</div>
+<div class="wine-row" data-search="friuli doc friulano còrmons 2024  friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">Friuli DOC Friulano</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 20,00</div></div>
+<div class="wine-row" data-search="collio doc ribolla gialla còrmons 2024  friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">Collio DOC Ribolla Gialla</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 24,00</div></div>
+<div class="wine-row" data-search="collio doc sauvignon còrmons 2024  friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">Collio DOC Sauvignon</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 24,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Edi Keber</div>
+<div class="wine-row" data-search="collio doc bianco edi keber 2023 friulano, ribolla gialla, malvasia istriana friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">Collio DOC Bianco</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Friulano, Ribolla Gialla, Malvasia Istriana</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+<div class="wine-row" data-search="brda edi keber 2021 ribolla gialla, friulano, malvasia istriana friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">BRDA</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Ribolla Gialla, Friulano, Malvasia Istriana</span></div>  </div>  <div class="wine-price">€ 60,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Venica &amp; Venica</div>
+<div class="wine-row" data-search="l’adelchi venica &amp; venica 2024 ribolla gialla friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">L’Adelchi</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Ribolla Gialla</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+<div class="wine-row" data-search="petris venica &amp; venica 2024 malvasia friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">Petris</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Malvasia</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+<div class="wine-row" data-search="ronco delle cime venica &amp; venica 2024 friulano friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">Ronco delle Cime</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Friulano</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+<div class="wine-row" data-search="ronco delle mele venica &amp; venica 2024 sauvignon friuli venezia giulia bianchi">  <div class="wine-info">    <div class="wine-name">Ronco delle Mele</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Sauvignon</span></div>  </div>  <div class="wine-price">€ 70,00</div></div>
+</div>
+<h3 class="region-title">Liguria</h3>
+<div class="producer-group">
+<div class="producer-name">Bisson</div>
+<div class="wine-row" data-search="pigato bisson 2024  liguria bianchi">  <div class="wine-info">    <div class="wine-name">Pigato</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 28,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Campogrande</div>
+<div class="wine-row" data-search="telemaco campogrande 2018  liguria bianchi">  <div class="wine-info">    <div class="wine-name">Telemaco</div>    <div class="wine-meta"><span class="badge-year">2018</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+</div>
+<h3 class="region-title">Toscana</h3>
+<div class="producer-group">
+<div class="producer-name">Tenuta del Cabreo</div>
+<div class="wine-row" data-search="la pietra tenuta del cabreo 2022 chardonnay toscana bianchi">  <div class="wine-info">    <div class="wine-name">La Pietra</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Chardonnay</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Val delle Rose</div>
+<div class="wine-row" data-search="litorale val delle rose 2024 vermentino toscana bianchi">  <div class="wine-info">    <div class="wine-name">Litorale</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Vermentino</span></div>  </div>  <div class="wine-price">€ 24,00</div></div>
+</div>
+<h3 class="region-title">Campania</h3>
+<div class="producer-group">
+<div class="producer-name">Quintodecimo</div>
+<div class="wine-row" data-search="via del campo quintodecimo 2024 falanghina campania bianchi">  <div class="wine-info">    <div class="wine-name">Via del Campo</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Falanghina</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+</div>
+<h3 class="region-title">Sicilia</h3>
+<div class="producer-group">
+<div class="producer-name">Case Alte</div>
+<div class="wine-row" data-search="4 filari case alte 2024 grillo sicilia bianchi">  <div class="wine-info">    <div class="wine-name">4 Filari</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Grillo</span></div>  </div>  <div class="wine-price">€ 27,00</div></div>
+<div class="wine-row" data-search="12 filari case alte 2024 catarratto sicilia bianchi">  <div class="wine-info">    <div class="wine-name">12 Filari</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Catarratto</span></div>  </div>  <div class="wine-price">€ 27,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Hauner</div>
+<div class="wine-row" data-search="carlo hauner salina bianco igt hauner 2023 inzolia, catarratto, grillo sicilia bianchi">  <div class="wine-info">    <div class="wine-name">Carlo Hauner Salina Bianco Igt</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Inzolia, Catarratto, Grillo</span></div>  </div>  <div class="wine-price">€ 42,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Monteleone</div>
+<div class="wine-row" data-search="etna bianco monteleone 2024 carricante sicilia bianchi">  <div class="wine-info">    <div class="wine-name">Etna Bianco</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Carricante</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+<div class="wine-row" data-search="anthemis monteleone 2023 carricante sicilia bianchi">  <div class="wine-info">    <div class="wine-name">Anthemis</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Carricante</span></div>  </div>  <div class="wine-price">€ 85,00</div></div>
+</div>
+</section><section class="category-section" data-cat="Rosè">
+<h2 class="category-title">Rosè</h2>
+<div class="producer-group">
+<div class="producer-name">Ioppa</div>
+<div class="wine-row" data-search="rusin ioppa 2025 nebbiolo  rosè">  <div class="wine-info">    <div class="wine-name">Rusin</div>    <div class="wine-meta"><span class="badge-year">2025</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 20,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">San Leonardo</div>
+<div class="wine-row" data-search="gemma san leonardo 2025 lagrein  rosè">  <div class="wine-info">    <div class="wine-name">Gemma</div>    <div class="wine-meta"><span class="badge-year">2025</span> · <span class="grape">Lagrein</span></div>  </div>  <div class="wine-price">€ 27,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Val delle Rose</div>
+<div class="wine-row" data-search="litorale val delle rose 2024 sangiovese  rosè">  <div class="wine-info">    <div class="wine-name">Litorale</div>    <div class="wine-meta"><span class="badge-year">2024</span> · <span class="grape">Sangiovese</span></div>  </div>  <div class="wine-price">€ 24,00</div></div>
+</div>
+</section><section class="category-section" data-cat="Rossi">
+<h2 class="category-title">Rossi</h2>
+<h3 class="region-title">Val d&#x27;Aosta</h3>
+<div class="producer-group">
+<div class="producer-name">Elio Ottin</div>
+<div class="wine-row" data-search="pinot nero elio ottin 2021  val d&#x27;aosta rossi">  <div class="wine-info">    <div class="wine-name">Pinot Nero</div>    <div class="wine-meta"><span class="badge-year">2021</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+</div>
+<h3 class="region-title">Piemonte</h3>
+<div class="producer-group">
+<div class="producer-name">Antoniolo</div>
+<div class="wine-row" data-search="gattinara riserva antoniolo 2020 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Gattinara Riserva</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+<div class="wine-row" data-search="gattinara riserva s. francesco antoniolo 2019 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Gattinara Riserva S. Francesco</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 80,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">B. Grimaldi</div>
+<div class="wine-row" data-search="barolo camilla b. grimaldi 2022 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barolo Camilla</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 68,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Castello di Neive</div>
+<div class="wine-row" data-search="dolcetto d’alba castello di neive 2023  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Dolcetto d’Alba</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 27,00</div></div>
+<div class="wine-row" data-search="barbaresco castello di neive 2022 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbaresco</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+<div class="wine-row" data-search="barbaresco gallina castello di neive 2021 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbaresco Gallina</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 80,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Castello di Uviglie</div>
+<div class="wine-row" data-search="barbera del monferrato bricco del conte castello di uviglie 2022  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbera del Monferrato Bricco del Conte</div>    <div class="wine-meta"><span class="badge-year">2022</span></div>  </div>  <div class="wine-price">€ 23,00</div></div>
+<div class="wine-row" data-search="grignolino del monferrato casalese s. sebastiano castello di uviglie 2023  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Grignolino del Monferrato Casalese S. Sebastiano</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 23,00</div></div>
+<div class="wine-row" data-search="hostaria castello di uviglie 2021 pinot nero, barbera piemonte rossi">  <div class="wine-info">    <div class="wine-name">Hostaria</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Pinot Nero, Barbera</span></div>  </div>  <div class="wine-price">€ 27,00</div></div>
+<div class="wine-row" data-search="1491 castello di uviglie 2019 albarossa piemonte rossi">  <div class="wine-info">    <div class="wine-name">1491</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Albarossa</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Coppo</div>
+<div class="wine-row" data-search="pomorosso barbera nizza coppo 2022  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Pomorosso Barbera Nizza</div>    <div class="wine-meta"><span class="badge-year">2022</span></div>  </div>  <div class="wine-price">€ 90,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Corino</div>
+<div class="wine-row" data-search="barbera d’alba corino 2023  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbera d’Alba</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 21,00</div></div>
+<div class="wine-row" data-search="barolo del comune di la morra corino 2021 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barolo del Comune di La Morra</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 60,00</div></div>
+<div class="wine-row" data-search="barolo arborina corino 2021 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barolo Arborina</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 90,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Enrico Serafino</div>
+<div class="wine-row" data-search="nebbiolo d’alba tovasacco enrico serafino 2022  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Nebbiolo d’Alba Tovasacco</div>    <div class="wine-meta"><span class="badge-year">2022</span></div>  </div>  <div class="wine-price">€ 33,00</div></div>
+<div class="wine-row" data-search="roero oesio enrico serafino 2020 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Roero Oesio</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 55,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">G. Gagliardo</div>
+<div class="wine-row" data-search="barolo g. gagliardo 2016 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barolo</div>    <div class="wine-meta"><span class="badge-year">2016</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 95,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Giacomo Barbero</div>
+<div class="wine-row" data-search="barbera d’alba giacomo barbero 2023  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbera d’Alba</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 22,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Gianni Gagliardo</div>
+<div class="wine-row" data-search="barolo lazzarito vigna preve gianni gagliardo 2021 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barolo Lazzarito Vigna Preve</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 150,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Ioppa</div>
+<div class="wine-row" data-search="ghemme ioppa 2018 nebbiolo, vespolina piemonte rossi">  <div class="wine-info">    <div class="wine-name">Ghemme</div>    <div class="wine-meta"><span class="badge-year">2018</span> · <span class="grape">Nebbiolo, Vespolina</span></div>  </div>  <div class="wine-price">€ 40,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Le Piane</div>
+<div class="wine-row" data-search="boca le piane 2018 nebbiolo, vespolina piemonte rossi">  <div class="wine-info">    <div class="wine-name">Boca</div>    <div class="wine-meta"><span class="badge-year">2018</span> · <span class="grape">Nebbiolo, Vespolina</span></div>  </div>  <div class="wine-price">€ 85,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Marchesi di Barolo</div>
+<div class="wine-row" data-search="dolcetto d’alba madonna del dono marchesi di barolo 2024  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Dolcetto d’Alba Madonna del Dono</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 22,00</div></div>
+<div class="wine-row" data-search="nebbiolo d’alba michet marchesi di barolo 2022  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Nebbiolo d’Alba Michet</div>    <div class="wine-meta"><span class="badge-year">2022</span></div>  </div>  <div class="wine-price">€ 30,00</div></div>
+<div class="wine-row" data-search="barbera nizza vinearei marchesi di barolo 2021  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbera Nizza Vinearei</div>    <div class="wine-meta"><span class="badge-year">2021</span></div>  </div>  <div class="wine-price">€ 40,00</div></div>
+<div class="wine-row" data-search="barolo sarmassa marchesi di barolo 2020 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barolo Sarmassa</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 140,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Olek Bondonio</div>
+<div class="wine-row" data-search="barbaresco starderi olek bondonio 2022 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbaresco Starderi</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 105,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Orlando Abrigo</div>
+<div class="wine-row" data-search="barbaresco riserva rongalio orlando abrigo 2018 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbaresco Riserva Rongalio</div>    <div class="wine-meta"><span class="badge-year">2018</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 95,00</div></div>
+<div class="wine-row" data-search="barbaresco riserva rongalio orlando abrigo 2016 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbaresco Riserva Rongalio</div>    <div class="wine-meta"><span class="badge-year">2016</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 105,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">P. Chiovini</div>
+<div class="wine-row" data-search="sizzano p. chiovini 2021 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Sizzano</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Parusso</div>
+<div class="wine-row" data-search="ël sartù langhe nebbiolo parusso 2023  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Ël Sartù Langhe Nebbiolo</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 30,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Podere ai Valloni</div>
+<div class="wine-row" data-search="boca vigna cristiana podere ai valloni 2020 nebbiolo, vespolina, uva rara piemonte rossi">  <div class="wine-info">    <div class="wine-name">Boca Vigna Cristiana</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Nebbiolo, Vespolina, Uva Rara</span></div>  </div>  <div class="wine-price">€ 70,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Podere Rocche dei Manzoni</div>
+<div class="wine-row" data-search="barolo vigna d’la roul podere rocche dei manzoni 2019 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barolo Vigna d’la Roul</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 130,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Sette</div>
+<div class="wine-row" data-search="grignolino sette 2024  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Grignolino</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 33,00</div></div>
+<div class="wine-row" data-search="barbera nizza sette 2021  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barbera Nizza</div>    <div class="wine-meta"><span class="badge-year">2021</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">T. Grasso</div>
+<div class="wine-row" data-search="barolo briccolina t. grasso 2019 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Barolo Briccolina</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 100,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Vegis</div>
+<div class="wine-row" data-search="coste della sesia nebbiolo vegis 2024  piemonte rossi">  <div class="wine-info">    <div class="wine-name">Coste della Sesia Nebbiolo</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 25,00</div></div>
+<div class="wine-row" data-search="gattinara riserva vegis 2019 nebbiolo piemonte rossi">  <div class="wine-info">    <div class="wine-name">Gattinara Riserva</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 55,00</div></div>
+</div>
+<h3 class="region-title">Lombardia</h3>
+<div class="producer-group">
+<div class="producer-name">Sandro Fay</div>
+<div class="wine-row" data-search="sforzato di valtellina ronco del picchio sandro fay 2021 nebbiolo lombardia rossi">  <div class="wine-info">    <div class="wine-name">Sforzato di Valtellina Ronco del Picchio</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 80,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Sandro Fay </div>
+<div class="wine-row" data-search="valtellina sup. sassella il glicine sandro fay  2022 nebbiolo lombardia rossi">  <div class="wine-info">    <div class="wine-name">Valtellina Sup. Sassella Il Glicine</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Nebbiolo</span></div>  </div>  <div class="wine-price">€ 55,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Ten. le Fracce</div>
+<div class="wine-row" data-search="pinot nero riserva ten. le fracce 2018  lombardia rossi">  <div class="wine-info">    <div class="wine-name">Pinot Nero Riserva</div>    <div class="wine-meta"><span class="badge-year">2018</span></div>  </div>  <div class="wine-price">€ 50,00</div></div>
+</div>
+<h3 class="region-title">Trentino Alto Adige</h3>
+<div class="producer-group">
+<div class="producer-name">Falkenstein </div>
+<div class="wine-row" data-search="blauburgunder st. ursula falkenstein  2022 pinot nero trentino alto adige rossi">  <div class="wine-info">    <div class="wine-name">Blauburgunder St. Ursula</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Pinot Nero</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Mannincor</div>
+<div class="wine-row" data-search="rubatsch mannincor 2021 lagrein trentino alto adige rossi">  <div class="wine-info">    <div class="wine-name">Rubatsch</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Lagrein</span></div>  </div>  <div class="wine-price">€ 80,00</div></div>
+<div class="wine-row" data-search="mason mannincor 2022 pinot nero trentino alto adige rossi">  <div class="wine-info">    <div class="wine-name">Mason</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Pinot Nero</span></div>  </div>  <div class="wine-price">€ 85,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">San Leonardo</div>
+<div class="wine-row" data-search="carmenére san leonardo 2020  trentino alto adige rossi">  <div class="wine-info">    <div class="wine-name">Carmenére</div>    <div class="wine-meta"><span class="badge-year">2020</span></div>  </div>  <div class="wine-price">€ 100,00</div></div>
+<div class="wine-row" data-search="san leonardo san leonardo 2020 cabernet sauvignon, merlot, carmenére trentino alto adige rossi">  <div class="wine-info">    <div class="wine-name">San Leonardo</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Cabernet Sauvignon, Merlot, Carmenére</span></div>  </div>  <div class="wine-price">€ 130,00</div></div>
+</div>
+<h3 class="region-title">Veneto</h3>
+<div class="producer-group">
+<div class="producer-name">La Collina dei Ciliegi</div>
+<div class="wine-row" data-search="amarone riserva ciliegio armando gianolli la collina dei ciliegi 2015 corvina, corvinone, rondinella veneto rossi">  <div class="wine-info">    <div class="wine-name">Amarone Riserva Ciliegio Armando Gianolli</div>    <div class="wine-meta"><span class="badge-year">2015</span> · <span class="grape">Corvina, Corvinone, Rondinella</span></div>  </div>  <div class="wine-price">€ 250,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Speri</div>
+<div class="wine-row" data-search="amarone classico s.urbano speri 2008 corvina, rondinella, molinara veneto rossi">  <div class="wine-info">    <div class="wine-name">Amarone Classico S.Urbano</div>    <div class="wine-meta"><span class="badge-year">2008</span> · <span class="grape">Corvina, Rondinella, Molinara</span></div>  </div>  <div class="wine-price">€ 200,00</div></div>
+</div>
+<h3 class="region-title">Friuli Venezia Giulia</h3>
+<div class="producer-group">
+<div class="producer-name">Còrmons</div>
+<div class="wine-row" data-search="friuli doc cabernet sauvignon còrmons 2023  friuli venezia giulia rossi">  <div class="wine-info">    <div class="wine-name">Friuli DOC Cabernet Sauvignon</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 20,00</div></div>
+<div class="wine-row" data-search="collio doc merlot còrmons 2024  friuli venezia giulia rossi">  <div class="wine-info">    <div class="wine-name">Collio DOC Merlot</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 22,00</div></div>
+<div class="wine-row" data-search="pinot nero còrmons 2023  friuli venezia giulia rossi">  <div class="wine-info">    <div class="wine-name">Pinot Nero</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 22,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">M. Sara</div>
+<div class="wine-row" data-search="schioppettino m. sara 2023  friuli venezia giulia rossi">  <div class="wine-info">    <div class="wine-name">Schioppettino</div>    <div class="wine-meta"><span class="badge-year">2023</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Venica &amp; Venica</div>
+<div class="wine-row" data-search="collio doc merlot venica &amp; venica 2022  friuli venezia giulia rossi">  <div class="wine-info">    <div class="wine-name">Collio DOC Merlot</div>    <div class="wine-meta"><span class="badge-year">2022</span></div>  </div>  <div class="wine-price">€ 30,00</div></div>
+<div class="wine-row" data-search="bottaz venica &amp; venica 2021 refosco friuli venezia giulia rossi">  <div class="wine-info">    <div class="wine-name">Bottaz</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Refosco</span></div>  </div>  <div class="wine-price">€ 60,00</div></div>
+</div>
+<h3 class="region-title">Emilia Romagna</h3>
+<div class="producer-group">
+<div class="producer-name">Chiara Condello</div>
+<div class="wine-row" data-search="le lucciole chiara condello 2022 sangiovese emilia romagna rossi">  <div class="wine-info">    <div class="wine-name">Le Lucciole</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Sangiovese</span></div>  </div>  <div class="wine-price">€ 95,00</div></div>
+</div>
+<h3 class="region-title">Toscana</h3>
+<div class="producer-group">
+<div class="producer-name">Campo alla Sughera</div>
+<div class="wine-row" data-search="bolgheri rosso superiore arnione campo alla sughera 2021 cabernet sauvignon, cabernet franc, merlot, petit verdot toscana rossi">  <div class="wine-info">    <div class="wine-name">Bolgheri Rosso Superiore Arnione</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Cabernet Sauvignon, Cabernet Franc, Merlot, Petit Verdot</span></div>  </div>  <div class="wine-price">€ 120,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Castello del Terriccio</div>
+<div class="wine-row" data-search="lupicaia castello del terriccio 2019 cabernet sauvignon, petit verdot toscana rossi">  <div class="wine-info">    <div class="wine-name">Lupicaia</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Cabernet Sauvignon, Petit Verdot</span></div>  </div>  <div class="wine-price">€ 160,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Giuseppe Gorelli</div>
+<div class="wine-row" data-search="rosso di montalcino giuseppe gorelli 2022 sangiovese toscana rossi">  <div class="wine-info">    <div class="wine-name">Rosso di Montalcino</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Sangiovese</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+<div class="wine-row" data-search="brunello di montalcino giuseppe gorelli 2019 sangiovese toscana rossi">  <div class="wine-info">    <div class="wine-name">Brunello di Montalcino</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Sangiovese</span></div>  </div>  <div class="wine-price">€ 160,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Roccapesta</div>
+<div class="wine-row" data-search="morellino di scansano ribeo roccapesta 2022 sangiovese, alicante toscana rossi">  <div class="wine-info">    <div class="wine-name">Morellino di Scansano Ribeo</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Sangiovese, Alicante</span></div>  </div>  <div class="wine-price">€ 24,00</div></div>
+<div class="wine-row" data-search="morellino di scansano riserva roccapesta roccapesta 2021 sangiovese, ciliegiolo toscana rossi">  <div class="wine-info">    <div class="wine-name">Morellino di Scansano Riserva Roccapesta</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Sangiovese, Ciliegiolo</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Ten. di Nozzole</div>
+<div class="wine-row" data-search="il pareto ten. di nozzole 2020 cabernet sauvignon toscana rossi">  <div class="wine-info">    <div class="wine-name">Il Pareto</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Cabernet Sauvignon</span></div>  </div>  <div class="wine-price">€ 120,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Ten. Fratini</div>
+<div class="wine-row" data-search="harte ten. fratini 2022 cabernet franc, cabernet sauvignon, merlot toscana rossi">  <div class="wine-info">    <div class="wine-name">Harte</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Cabernet Franc, Cabernet Sauvignon, Merlot</span></div>  </div>  <div class="wine-price">€ 175,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Tenuta la Fuga</div>
+<div class="wine-row" data-search="brunello di montalcino tenuta la fuga 2020 sangiovese toscana rossi">  <div class="wine-info">    <div class="wine-name">Brunello di Montalcino</div>    <div class="wine-meta"><span class="badge-year">2020</span> · <span class="grape">Sangiovese</span></div>  </div>  <div class="wine-price">€ 90,00</div></div>
+</div>
+<h3 class="region-title">Molise</h3>
+<div class="producer-group">
+<div class="producer-name">Di Majo Norante</div>
+<div class="wine-row" data-search="don luigi riserva di majo norante 2019 montepulciano molise rossi">  <div class="wine-info">    <div class="wine-name">Don Luigi Riserva</div>    <div class="wine-meta"><span class="badge-year">2019</span> · <span class="grape">Montepulciano</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+</div>
+<h3 class="region-title">Sicilia</h3>
+<div class="producer-group">
+<div class="producer-name">Hauner</div>
+<div class="wine-row" data-search="salina rosso igt hauner 2023 nero d’avola, nerello mascalese sicilia rossi">  <div class="wine-info">    <div class="wine-name">Salina Rosso IGT</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Nero d’Avola, Nerello Mascalese</span></div>  </div>  <div class="wine-price">€ 36,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Monteleone</div>
+<div class="wine-row" data-search="etna rosso monteleone 2023 nerello mascalese, nerello cappuccio sicilia rossi">  <div class="wine-info">    <div class="wine-name">Etna Rosso</div>    <div class="wine-meta"><span class="badge-year">2023</span> · <span class="grape">Nerello Mascalese, Nerello Cappuccio</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+<div class="wine-row" data-search="rumex monteleone 2022 nerello mascalese sicilia rossi">  <div class="wine-info">    <div class="wine-name">Rumex</div>    <div class="wine-meta"><span class="badge-year">2022</span> · <span class="grape">Nerello Mascalese</span></div>  </div>  <div class="wine-price">€ 85,00</div></div>
+</div>
+</section><section class="category-section" data-cat="Dolci">
+<h2 class="category-title">Dolci</h2>
+<div class="producer-group">
+<div class="producer-name">La Collina dei Ciliegi</div>
+<div class="wine-row" data-search="recioto della valpolicella la collina dei ciliegi 2021 corvina, rondinella  dolci">  <div class="wine-info">    <div class="wine-name">Recioto della Valpolicella</div>    <div class="wine-meta"><span class="badge-year">2021</span> · <span class="grape">Corvina, Rondinella</span></div>  </div>  <div class="wine-price">€ 45,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">La Passitaia</div>
+<div class="wine-row" data-search="mufii la passitaia s.a. erbaluce  dolci">  <div class="wine-info">    <div class="wine-name">Mufii</div>    <div class="wine-meta"><span class="badge-year">s.a.</span> · <span class="grape">Erbaluce</span></div>  </div>  <div class="wine-price">€ 65,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">M. Correggia</div>
+<div class="wine-row" data-search="passito anthos m. correggia 2024   dolci">  <div class="wine-info">    <div class="wine-name">Passito Anthos</div>    <div class="wine-meta"><span class="badge-year">2024</span></div>  </div>  <div class="wine-price">€ 35,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Maculan</div>
+<div class="wine-row" data-search="torcolato maculan 2022   dolci">  <div class="wine-info">    <div class="wine-name">Torcolato</div>    <div class="wine-meta"><span class="badge-year">2022</span></div>  </div>  <div class="wine-price">€ 40,00</div></div>
+</div>
+<div class="producer-group">
+<div class="producer-name">Saracco</div>
+<div class="wine-row" data-search="moscato d’asti | 750 ml saracco 2025   dolci">  <div class="wine-info">    <div class="wine-name">Moscato d’Asti | 750 ml</div>    <div class="wine-meta"><span class="badge-year">2025</span></div>  </div>  <div class="wine-price">€ 25,00</div></div>
+</div>
+</section>
+    <div id="emptyMsg" class="empty-msg">Nessun vino corrisponde alla ricerca.</div>
+  </main>
+
+  <footer>
+    
+    <p>Ultimo aggiornamento: 28/11/2026 16:25</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const catButtons = document.querySelectorAll(".cat-btn");
+    const sections = document.querySelectorAll(".category-section");
+    const emptyMsg = document.getElementById("emptyMsg");
+    let activeCat = "all";
+
+    function filterWines() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleSections = 0;
+
+      sections.forEach(sec => {
+        const secCat = sec.getAttribute("data-cat");
+        if (activeCat !== "all" && secCat !== activeCat) {
+          sec.classList.add("hidden");
+          return;
+        }
+
+        let visibleRowsInSec = 0;
+        sec.querySelectorAll(".producer-group").forEach(group => {
+          let visibleInGroup = 0;
+          group.querySelectorAll(".wine-row").forEach(row => {
+            const text = row.getAttribute("data-search") || "";
+            const match = !q || text.includes(q);
+            row.classList.toggle("hidden", !match);
+            if (match) {
+              visibleInGroup++;
+              visibleRowsInSec++;
+            }
+          });
+          group.classList.toggle("hidden", visibleInGroup === 0);
+        });
+
+        // Nascondi anche titoli regione rimasti vuoti
+        let prevRegion = null;
+        let regionHasVisible = false;
+        Array.from(sec.children).forEach(el => {
+          if (el.classList.contains("region-title")) {
+            if (prevRegion) prevRegion.classList.toggle("hidden", !regionHasVisible);
+            prevRegion = el;
+            regionHasVisible = false;
+          } else if (el.classList.contains("producer-group") && !el.classList.contains("hidden")) {
+            regionHasVisible = true;
+          }
+        });
+        if (prevRegion) prevRegion.classList.toggle("hidden", !regionHasVisible);
+
+        sec.classList.toggle("hidden", visibleRowsInSec === 0);
+        if (visibleRowsInSec > 0) visibleSections++;
+      });
+
+      emptyMsg.style.display = visibleSections === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterWines);
+    catButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        catButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.getAttribute("data-cat");
+        filterWines();
+      });
+    });
+  </script>
+</body>
+</html>
