@@ -2216,7 +2216,7 @@
     "grape": "Pinot Nero, Chardonnay",
     "price": 35,
     "description": "",
-    "available": false,
+    "available": true,
     "category": "Spumanti"
   }
 ]
