@@ -54,10 +54,11 @@
     "year": "s.a.",
     "region": "Piemonte",
     "grape": "Chardonnay, Pinot Nero",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": false,
-    "category": "Spumanti"
+    "category": "Spumanti",
+    "stock": 0
   },
   {
     "id": 6,
@@ -105,7 +106,8 @@
     "price": 50,
     "description": "",
     "available": false,
-    "category": "Spumanti"
+    "category": "Spumanti",
+    "stock": 0
   },
   {
     "id": 10,
@@ -186,7 +188,7 @@
     "year": 2018,
     "region": "Trentino Alto Adige",
     "grape": "Chardonnay",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -198,7 +200,7 @@
     "year": 2018,
     "region": "Trentino Alto Adige",
     "grape": "Chardonnay",
-    "price": 52,
+    "price": 52.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -210,7 +212,7 @@
     "year": 2019,
     "region": "Trentino Alto Adige",
     "grape": "Chardonnay, Pinot Nero",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -222,7 +224,7 @@
     "year": "s.a.",
     "region": "Veneto",
     "grape": "",
-    "price": 22,
+    "price": 22.0,
     "description": "Valdobbiadene Prosecco Superiore DOCG Extra Dry",
     "available": true,
     "category": "Spumanti"
@@ -234,7 +236,7 @@
     "year": 2025,
     "region": "Veneto",
     "grape": "",
-    "price": 40,
+    "price": 40.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -246,7 +248,7 @@
     "year": "s.a.",
     "region": "Champagne",
     "grape": "Chardonnay, Meunier, Pinot Nero",
-    "price": 140,
+    "price": 140.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -258,7 +260,7 @@
     "year": "s.a.",
     "region": "Champagne",
     "grape": "Pinot Nero, Meunier, Chardonnay",
-    "price": 100,
+    "price": 100.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -270,7 +272,7 @@
     "year": "s.a.",
     "region": "Champagne",
     "grape": "Pinot Nero, Chardonnay, Meunier",
-    "price": 80,
+    "price": 80.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -282,7 +284,7 @@
     "year": "s.a.",
     "region": "Champagne",
     "grape": "Pinot Nero, Chardonnay, Meunier",
-    "price": 120,
+    "price": 120.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -294,7 +296,7 @@
     "year": "s.a.",
     "region": "Champagne",
     "grape": "Pinot Nero, Chardonnay",
-    "price": 60,
+    "price": 60.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -306,7 +308,7 @@
     "year": "s.a.",
     "region": "Champagne",
     "grape": "Chardonnay",
-    "price": 100,
+    "price": 100.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -318,7 +320,7 @@
     "year": 2023,
     "region": "Val d'Aosta",
     "grape": "Sauvignon",
-    "price": 42,
+    "price": 42.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -330,7 +332,7 @@
     "year": 2023,
     "region": "Val d'Aosta",
     "grape": "",
-    "price": 42,
+    "price": 42.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -342,10 +344,11 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "Erbaluce",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 30,
@@ -354,7 +357,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -366,7 +369,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "",
-    "price": 21,
+    "price": 21.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -378,7 +381,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "Arneis",
-    "price": 22,
+    "price": 22.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -390,7 +393,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "Arneis",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -402,10 +405,11 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "Arneis",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 35,
@@ -414,7 +418,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Chardonnay",
-    "price": 75,
+    "price": 75.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -426,7 +430,7 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "Chardonnay",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -438,10 +442,11 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "Timorasso",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 38,
@@ -450,7 +455,7 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "Timorasso",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -486,7 +491,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "Cortese",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -498,10 +503,11 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "",
-    "price": 33,
+    "price": 33.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 43,
@@ -510,7 +516,7 @@
     "year": 2024,
     "region": "Lombardia",
     "grape": "Sauvignon",
-    "price": 21,
+    "price": 21.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -522,7 +528,7 @@
     "year": 2019,
     "region": "Lombardia",
     "grape": "Riesling",
-    "price": 27,
+    "price": 27.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -534,7 +540,7 @@
     "year": 2024,
     "region": "Lombardia",
     "grape": "Pinot Grigio",
-    "price": 24,
+    "price": 24.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -546,7 +552,7 @@
     "year": 2025,
     "region": "Trentino Alto Adige",
     "grape": "Sauvignon",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -558,7 +564,7 @@
     "year": 2022,
     "region": "Trentino Alto Adige",
     "grape": "",
-    "price": 55,
+    "price": 55.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -570,7 +576,7 @@
     "year": 2022,
     "region": "Trentino Alto Adige",
     "grape": "",
-    "price": 35,
+    "price": 35.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -582,7 +588,7 @@
     "year": 2023,
     "region": "Trentino Alto Adige",
     "grape": "",
-    "price": 40,
+    "price": 40.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -594,10 +600,11 @@
     "year": 2024,
     "region": "Trentino Alto Adige",
     "grape": "",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 51,
@@ -606,7 +613,7 @@
     "year": 2021,
     "region": "Trentino Alto Adige",
     "grape": "",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -618,7 +625,7 @@
     "year": 2023,
     "region": "Trentino Alto Adige",
     "grape": "Pinot Bianco, Chardonnay, Sauvignon",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -630,7 +637,7 @@
     "year": 2023,
     "region": "Veneto",
     "grape": "Vespaiolo",
-    "price": 38,
+    "price": 38.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -642,7 +649,7 @@
     "year": 2023,
     "region": "Veneto",
     "grape": "Chardonnay",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -654,7 +661,7 @@
     "year": 2024,
     "region": "Friuli Venezia Giulia",
     "grape": "",
-    "price": 24,
+    "price": 24.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -666,7 +673,7 @@
     "year": 2024,
     "region": "Friuli Venezia Giulia",
     "grape": "",
-    "price": 24,
+    "price": 24.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -678,7 +685,7 @@
     "year": 2024,
     "region": "Friuli Venezia Giulia",
     "grape": "",
-    "price": 20,
+    "price": 20.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -690,7 +697,7 @@
     "year": 2023,
     "region": "Friuli Venezia Giulia",
     "grape": "Friulano, Ribolla Gialla, Malvasia Istriana",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -702,7 +709,7 @@
     "year": 2021,
     "region": "Friuli Venezia Giulia",
     "grape": "Ribolla Gialla, Friulano, Malvasia Istriana",
-    "price": 60,
+    "price": 60.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -714,7 +721,7 @@
     "year": 2024,
     "region": "Friuli Venezia Giulia",
     "grape": "Ribolla Gialla",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -726,7 +733,7 @@
     "year": 2024,
     "region": "Friuli Venezia Giulia",
     "grape": "Malvasia",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -738,7 +745,7 @@
     "year": 2024,
     "region": "Friuli Venezia Giulia",
     "grape": "Friulano",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -750,7 +757,7 @@
     "year": 2024,
     "region": "Friuli Venezia Giulia",
     "grape": "Sauvignon",
-    "price": 70,
+    "price": 70.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -762,7 +769,7 @@
     "year": 2024,
     "region": "Liguria",
     "grape": "",
-    "price": 28,
+    "price": 28.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -774,7 +781,7 @@
     "year": 2018,
     "region": "Liguria",
     "grape": "",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -786,7 +793,7 @@
     "year": 2022,
     "region": "Toscana",
     "grape": "Chardonnay",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -798,7 +805,7 @@
     "year": 2024,
     "region": "Toscana",
     "grape": "Vermentino",
-    "price": 24,
+    "price": 24.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -810,10 +817,11 @@
     "year": 2024,
     "region": "Toscana",
     "grape": "Sauvignon, Viognier",
-    "price": 36,
+    "price": 36.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 69,
@@ -822,10 +830,11 @@
     "year": 2024,
     "region": "Toscana",
     "grape": "Grechetto",
-    "price": 27,
+    "price": 27.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 70,
@@ -834,10 +843,11 @@
     "year": 2023,
     "region": "Marche",
     "grape": "",
-    "price": 29,
+    "price": 29.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 71,
@@ -846,7 +856,7 @@
     "year": 2024,
     "region": "Campania",
     "grape": "Falanghina",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -858,7 +868,7 @@
     "year": 2024,
     "region": "Sicilia",
     "grape": "Grillo",
-    "price": 27,
+    "price": 27.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -870,7 +880,7 @@
     "year": 2024,
     "region": "Sicilia",
     "grape": "Catarratto",
-    "price": 27,
+    "price": 27.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -882,7 +892,7 @@
     "year": 2023,
     "region": "Sicilia",
     "grape": "Inzolia, Catarratto, Grillo",
-    "price": 35,
+    "price": 35.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -894,7 +904,7 @@
     "year": 2024,
     "region": "Sicilia",
     "grape": "Carricante",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -906,7 +916,7 @@
     "year": 2023,
     "region": "Sicilia",
     "grape": "Carricante",
-    "price": 85,
+    "price": 85.0,
     "description": "",
     "available": true,
     "category": "Bianchi"
@@ -918,10 +928,11 @@
     "year": 2024,
     "region": "Sardegna",
     "grape": "Vermentino",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": false,
-    "category": "Bianchi"
+    "category": "Bianchi",
+    "stock": 0
   },
   {
     "id": 78,
@@ -930,7 +941,7 @@
     "year": 2025,
     "region": "",
     "grape": "Nebbiolo",
-    "price": 20,
+    "price": 20.0,
     "description": "",
     "available": true,
     "category": "Rosè"
@@ -942,7 +953,7 @@
     "year": 2024,
     "region": "",
     "grape": "Sangiovese",
-    "price": 24,
+    "price": 24.0,
     "description": "",
     "available": true,
     "category": "Rosè"
@@ -954,10 +965,11 @@
     "year": 2023,
     "region": "Val d'Aosta",
     "grape": "Petit Rouge, Cornalin, Fumin",
-    "price": 42,
+    "price": 42.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 81,
@@ -966,7 +978,7 @@
     "year": 2021,
     "region": "Val d'Aosta",
     "grape": "",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -978,7 +990,7 @@
     "year": 2018,
     "region": "Piemonte",
     "grape": "Nebbiolo, Vespolina",
-    "price": 90,
+    "price": 90.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -990,10 +1002,11 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "Nebbiolo, Croatina, Vespolina",
-    "price": 35,
+    "price": 35.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 84,
@@ -1002,7 +1015,7 @@
     "year": 2020,
     "region": "Piemonte",
     "grape": "Nebbiolo, Vespolina",
-    "price": 85,
+    "price": 85.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1014,10 +1027,11 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "Nebbiolo, Vespolina",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 86,
@@ -1026,10 +1040,11 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "",
-    "price": 35,
+    "price": 35.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 87,
@@ -1038,10 +1053,11 @@
     "year": 2020,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 88,
@@ -1050,10 +1066,11 @@
     "year": 2020,
     "region": "Piemonte",
     "grape": "Nebbiolo, Vespolina",
-    "price": 55,
+    "price": 55.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 89,
@@ -1062,10 +1079,11 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 58,
+    "price": 58.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 90,
@@ -1074,10 +1092,11 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "Vespolina",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 91,
@@ -1086,7 +1105,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1098,7 +1117,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1110,7 +1129,7 @@
     "year": 2019,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 55,
+    "price": 55.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1122,7 +1141,7 @@
     "year": 2020,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1134,7 +1153,7 @@
     "year": 2019,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 80,
+    "price": 80.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1146,10 +1165,11 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "",
-    "price": 21,
+    "price": 21.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 97,
@@ -1158,7 +1178,7 @@
     "year": 2020,
     "region": "Piemonte",
     "grape": "Nebbiolo, Vespolina",
-    "price": 40,
+    "price": 40.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1170,7 +1190,7 @@
     "year": 2020,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 55,
+    "price": 55.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1182,7 +1202,7 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "",
-    "price": 33,
+    "price": 33.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1194,10 +1214,11 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 101,
@@ -1206,10 +1227,11 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 102,
@@ -1218,7 +1240,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "",
-    "price": 22,
+    "price": 22.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1230,10 +1252,11 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 104,
@@ -1242,7 +1265,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 150,
+    "price": 150.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1254,7 +1277,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "",
-    "price": 22,
+    "price": 22.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1266,7 +1289,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "",
-    "price": 40,
+    "price": 40.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1278,7 +1301,7 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1290,7 +1313,7 @@
     "year": 2020,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 140,
+    "price": 140.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1302,7 +1325,7 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1314,7 +1337,7 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "",
-    "price": 21,
+    "price": 21.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1326,7 +1349,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 60,
+    "price": 60.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1338,7 +1361,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 90,
+    "price": 90.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1350,10 +1373,11 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Nebbiolo, Pinot Nero, Cabernet, Merlot",
-    "price": 60,
+    "price": 60.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 114,
@@ -1362,7 +1386,7 @@
     "year": 2019,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 130,
+    "price": 130.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1374,7 +1398,7 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "",
-    "price": 27,
+    "price": 27.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1386,7 +1410,7 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 68,
+    "price": 68.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1398,7 +1422,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 80,
+    "price": 80.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1410,7 +1434,7 @@
     "year": 2016,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 105,
+    "price": 105.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1422,7 +1446,7 @@
     "year": 2018,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 95,
+    "price": 95.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1434,7 +1458,7 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 105,
+    "price": 105.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1446,10 +1470,11 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 122,
@@ -1458,7 +1483,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "Pinot Nero, Barbera",
-    "price": 27,
+    "price": 27.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1470,7 +1495,7 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "",
-    "price": 23,
+    "price": 23.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1482,7 +1507,7 @@
     "year": 2023,
     "region": "Piemonte",
     "grape": "",
-    "price": 23,
+    "price": 23.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1494,7 +1519,7 @@
     "year": 2019,
     "region": "Piemonte",
     "grape": "Albarossa",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1509,7 +1534,8 @@
     "price": 30,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 127,
@@ -1530,7 +1556,7 @@
     "year": 2018,
     "region": "Lombardia",
     "grape": "",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1538,11 +1564,11 @@
   {
     "id": 129,
     "name": "Valtellina Sup. Sassella Il Glicine",
-    "producer": "Sandro Fay ",
+    "producer": "Sandro Fay",
     "year": 2022,
     "region": "Lombardia",
     "grape": "Nebbiolo",
-    "price": 55,
+    "price": 55.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1554,7 +1580,7 @@
     "year": 2021,
     "region": "Lombardia",
     "grape": "Nebbiolo",
-    "price": 80,
+    "price": 80.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1566,10 +1592,11 @@
     "year": 2022,
     "region": "Trentino Alto Adige",
     "grape": "Cabernet Sauvignon, Merlot, Carmenére",
-    "price": 27,
+    "price": 27.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 132,
@@ -1578,7 +1605,7 @@
     "year": 2020,
     "region": "Trentino Alto Adige",
     "grape": "",
-    "price": 100,
+    "price": 100.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1590,7 +1617,7 @@
     "year": 2020,
     "region": "Trentino Alto Adige",
     "grape": "Cabernet Sauvignon, Merlot, Carmenére",
-    "price": 130,
+    "price": 130.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1598,11 +1625,11 @@
   {
     "id": 134,
     "name": "Blauburgunder St. Ursula",
-    "producer": "Falkenstein ",
+    "producer": "Falkenstein",
     "year": 2022,
     "region": "Trentino Alto Adige",
     "grape": "Pinot Nero",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1614,7 +1641,7 @@
     "year": 2021,
     "region": "Trentino Alto Adige",
     "grape": "Lagrein",
-    "price": 80,
+    "price": 80.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1626,7 +1653,7 @@
     "year": 2022,
     "region": "Trentino Alto Adige",
     "grape": "Pinot Nero",
-    "price": 85,
+    "price": 85.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1638,10 +1665,11 @@
     "year": 2024,
     "region": "Veneto",
     "grape": "Corvina, Rondinella, Molinara",
-    "price": 22,
+    "price": 22.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 138,
@@ -1650,10 +1678,11 @@
     "year": 2023,
     "region": "Veneto",
     "grape": "Corvina, Rondinella, Molinara",
-    "price": 35,
+    "price": 35.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 139,
@@ -1662,7 +1691,7 @@
     "year": 2008,
     "region": "Veneto",
     "grape": "Corvina, Rondinella, Molinara",
-    "price": 200,
+    "price": 200.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1674,10 +1703,11 @@
     "year": 2020,
     "region": "Veneto",
     "grape": "Corvina, Rondinella, Molinara",
-    "price": 95,
+    "price": 95.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 141,
@@ -1686,7 +1716,7 @@
     "year": 2021,
     "region": "",
     "grape": "Corvina, Rondinella",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Dolci"
@@ -1698,7 +1728,7 @@
     "year": 2015,
     "region": "Veneto",
     "grape": "Corvina, Corvinone, Rondinella",
-    "price": 250,
+    "price": 250.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1710,7 +1740,7 @@
     "year": 2024,
     "region": "Friuli Venezia Giulia",
     "grape": "",
-    "price": 22,
+    "price": 22.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1722,7 +1752,7 @@
     "year": 2023,
     "region": "Friuli Venezia Giulia",
     "grape": "",
-    "price": 20,
+    "price": 20.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1734,7 +1764,7 @@
     "year": 2022,
     "region": "Friuli Venezia Giulia",
     "grape": "",
-    "price": 30,
+    "price": 30.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1746,7 +1776,7 @@
     "year": 2021,
     "region": "Friuli Venezia Giulia",
     "grape": "Refosco",
-    "price": 60,
+    "price": 60.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1758,7 +1788,7 @@
     "year": 2023,
     "region": "Friuli Venezia Giulia",
     "grape": "",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1770,7 +1800,7 @@
     "year": 2022,
     "region": "Emilia Romagna",
     "grape": "Sangiovese",
-    "price": 95,
+    "price": 95.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1782,10 +1812,11 @@
     "year": 2021,
     "region": "Toscana",
     "grape": "Sangiovese",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 150,
@@ -1794,10 +1825,11 @@
     "year": 2022,
     "region": "Toscana",
     "grape": "Sangiovese",
-    "price": 35,
+    "price": 35.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 151,
@@ -1806,10 +1838,11 @@
     "year": 2024,
     "region": "Toscana",
     "grape": "Sangiovese",
-    "price": 35,
+    "price": 35.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 152,
@@ -1818,7 +1851,7 @@
     "year": 2020,
     "region": "Toscana",
     "grape": "Sangiovese",
-    "price": 90,
+    "price": 90.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1830,7 +1863,7 @@
     "year": 2022,
     "region": "Toscana",
     "grape": "Sangiovese",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1842,7 +1875,7 @@
     "year": 2019,
     "region": "Toscana",
     "grape": "Sangiovese",
-    "price": 160,
+    "price": 160.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1854,7 +1887,7 @@
     "year": 2022,
     "region": "Toscana",
     "grape": "Sangiovese, Alicante",
-    "price": 24,
+    "price": 24.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1866,7 +1899,7 @@
     "year": 2021,
     "region": "Toscana",
     "grape": "Sangiovese, Ciliegiolo",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1878,7 +1911,7 @@
     "year": 2020,
     "region": "Toscana",
     "grape": "Cabernet Sauvignon",
-    "price": 120,
+    "price": 120.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1890,10 +1923,11 @@
     "year": 2021,
     "region": "Toscana",
     "grape": "Cabernet Sauvignon, Merlot",
-    "price": 50,
+    "price": 50.0,
     "description": "",
     "available": false,
-    "category": "Rossi"
+    "category": "Rossi",
+    "stock": 0
   },
   {
     "id": 159,
@@ -1902,7 +1936,7 @@
     "year": 2019,
     "region": "Toscana",
     "grape": "Cabernet Sauvignon, Petit Verdot",
-    "price": 160,
+    "price": 160.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1914,7 +1948,7 @@
     "year": 2021,
     "region": "Toscana",
     "grape": "Cabernet Sauvignon, Cabernet Franc, Merlot, Petit Verdot",
-    "price": 120,
+    "price": 120.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1926,7 +1960,7 @@
     "year": 2022,
     "region": "Toscana",
     "grape": "Cabernet Franc, Cabernet Sauvignon, Merlot",
-    "price": 175,
+    "price": 175.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1938,7 +1972,7 @@
     "year": 2019,
     "region": "Molise",
     "grape": "Montepulciano",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1950,7 +1984,7 @@
     "year": 2023,
     "region": "Sicilia",
     "grape": "Nerello Mascalese, Nerello Cappuccio",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1962,7 +1996,7 @@
     "year": 2022,
     "region": "Sicilia",
     "grape": "Nerello Mascalese",
-    "price": 85,
+    "price": 85.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1974,7 +2008,7 @@
     "year": 2023,
     "region": "Sicilia",
     "grape": "Nero d’Avola, Nerello Mascalese",
-    "price": 36,
+    "price": 36.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -1986,7 +2020,7 @@
     "year": 2025,
     "region": "",
     "grape": "",
-    "price": 25,
+    "price": 25.0,
     "description": "",
     "available": true,
     "category": "Dolci"
@@ -1998,7 +2032,7 @@
     "year": "s.a.",
     "region": "",
     "grape": "Erbaluce",
-    "price": 65,
+    "price": 65.0,
     "description": "",
     "available": true,
     "category": "Dolci"
@@ -2010,7 +2044,7 @@
     "year": 2024,
     "region": "",
     "grape": "",
-    "price": 35,
+    "price": 35.0,
     "description": "",
     "available": true,
     "category": "Dolci"
@@ -2022,7 +2056,7 @@
     "year": 2022,
     "region": "",
     "grape": "",
-    "price": 40,
+    "price": 40.0,
     "description": "",
     "available": true,
     "category": "Dolci"
@@ -2034,10 +2068,11 @@
     "year": 2020,
     "region": "",
     "grape": "Moscato Reale",
-    "price": 38,
+    "price": 38.0,
     "description": "",
     "available": false,
-    "category": "Dolci"
+    "category": "Dolci",
+    "stock": 0
   },
   {
     "id": 171,
@@ -2058,7 +2093,7 @@
     "year": 2021,
     "region": "Trentino Alto Adige",
     "grape": "Chardonnay",
-    "price": 48,
+    "price": 48.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -2070,7 +2105,7 @@
     "year": "s.a.",
     "region": "Champagne",
     "grape": "Pinot Nero, Chardonnay",
-    "price": 90,
+    "price": 90.0,
     "description": "",
     "available": true,
     "category": "Spumanti"
@@ -2094,7 +2129,7 @@
     "year": 2025,
     "region": "",
     "grape": "Lagrein",
-    "price": 27,
+    "price": 27.0,
     "description": "",
     "available": true,
     "category": "Rosè"
@@ -2109,7 +2144,8 @@
     "price": 30,
     "description": "",
     "available": false,
-    "category": "Rosè"
+    "category": "Rosè",
+    "stock": 0
   },
   {
     "id": 177,
@@ -2118,7 +2154,7 @@
     "year": 2020,
     "region": "Piemonte",
     "grape": "Nebbiolo, Vespolina, Uva Rara",
-    "price": 70,
+    "price": 70.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -2126,11 +2162,11 @@
   {
     "id": 178,
     "name": "Barolo",
-    "producer": "G. Gagliardo",
+    "producer": "Gianni Gagliardo",
     "year": 2016,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 95,
+    "price": 95.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -2142,7 +2178,7 @@
     "year": 2022,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 68,
+    "price": 68.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -2154,7 +2190,7 @@
     "year": 2019,
     "region": "Piemonte",
     "grape": "Nebbiolo",
-    "price": 100,
+    "price": 100.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -2166,7 +2202,7 @@
     "year": 2024,
     "region": "Piemonte",
     "grape": "",
-    "price": 33,
+    "price": 33.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -2178,7 +2214,7 @@
     "year": 2021,
     "region": "Piemonte",
     "grape": "",
-    "price": 45,
+    "price": 45.0,
     "description": "",
     "available": true,
     "category": "Rossi"
@@ -2190,7 +2226,7 @@
     "year": 2023,
     "region": "Friuli Venezia Giulia",
     "grape": "",
-    "price": 22,
+    "price": 22.0,
     "description": "",
     "available": true,
     "category": "Rossi"
