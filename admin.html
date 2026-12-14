@@ -502,7 +502,7 @@
   }
 
   function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s).replace(/&/g, "\x26amp;").replace(/</g, "\x26lt;").replace(/>/g, "\x26gt;").replace(/\x22/g, "\x26quot;");
   }
 
   function renderList() {
@@ -648,12 +648,11 @@
       ...Object.keys(byCat).filter(c => !WEB_CFG.categories.includes(c))
     ];
 
-    let pills = [`<button class="pill active" data-cat="ALL">Tutti (${disp.length})</button>`];
+    let pills = [`<button class="pill active" data-cat="ALL">Tutti</button>`];
     let sections = [];
 
     orderedCats.forEach(cat => {
-      const count = Object.values(byCat[cat]).reduce((acc, arr) => acc + arr.length, 0);
-      pills.push(`<button class="pill" data-cat="${esc(cat)}">${esc(cat)} (${count})</button>`);
+      pills.push(`<button class="pill" data-cat="${esc(cat)}">${esc(cat)}</button>`);
 
       const regs = Object.keys(byCat[cat]).sort((a, b) => {
         const ia = WEB_CFG.regions.indexOf(a);
