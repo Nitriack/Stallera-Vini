@@ -123,7 +123,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -144,12 +144,46 @@
     color: var(--muted);
     margin-top: 2px;
   }
+  .item-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
   .item-price {
     font-weight: 700;
     font-size: 14px;
     color: var(--title);
-    margin-top: 3px;
   }
+  .stock-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #EFECE6;
+    color: #333;
+  }
+  .stock-badge.zero {
+    background: #FDECEA;
+    color: var(--red);
+  }
+  .right-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+  .btn-minus {
+    background: #F2EFE9;
+    border: 1px solid var(--border);
+    color: var(--title);
+    font-weight: 800;
+    font-size: 14px;
+    border-radius: 9px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  .btn-minus:active { background: #E2DDD5; }
   .switch {
     position: relative;
     display: inline-block;
@@ -334,9 +368,15 @@
         <datalist id="regSuggestions"></datalist>
       </div>
     </div>
-    <div class="field">
-      <label>Uvaggio</label>
-      <input type="text" id="fGrape" placeholder="Es. Nebbiolo">
+    <div class="row2">
+      <div class="field">
+        <label>Uvaggio</label>
+        <input type="text" id="fGrape" placeholder="Es. Nebbiolo">
+      </div>
+      <div class="field">
+        <label>Giacenza (bottiglie)</label>
+        <input type="number" step="1" min="0" id="fStock" placeholder="Opzionale">
+      </div>
     </div>
     <div class="field" style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
       <label style="margin:0; font-size:15px; color:var(--text);">Disponibile in carta</label>
@@ -538,22 +578,52 @@
       groups[cat].sort((a, b) => (a.w.producer || '').localeCompare(b.w.producer || '')).forEach(({ w, idx }) => {
         const sub = [w.producer, w.year || 's.a.', w.region, w.grape].filter(Boolean).join(' • ');
         const price = `${WEB_CFG.currency} ${Number(w.price || 0).toFixed(2)}`;
+        const hasStock = (w.stock !== null && w.stock !== undefined && w.stock !== '');
+        const stockNum = hasStock ? Number(w.stock) : null;
+        const stockHtml = hasStock
+          ? `<span class="stock-badge ${stockNum <= 0 ? 'zero' : ''}">${stockNum} bt.</span>`
+          : '';
+        const minusBtn = (hasStock && stockNum > 0)
+          ? `<button class="btn-minus" onclick="decrementStock(${idx})">-1</button>`
+          : '';
+
         htmlOut += `
           <div class="item ${w.available ? '' : 'off'}">
             <div class="item-body" onclick="openEditor(${idx})">
               <div class="item-title">${esc(w.name)}</div>
               <div class="item-sub">${esc(sub)}</div>
-              <div class="item-price">${price}</div>
+              <div class="item-meta-row">
+                <span class="item-price">${price}</span>
+                ${stockHtml}
+              </div>
             </div>
-            <label class="switch">
-              <input type="checkbox" ${w.available ? 'checked' : ''} onchange="toggleAvail(${idx}, this.checked)">
-              <span class="slider"></span>
-            </label>
+            <div class="right-controls">
+              ${minusBtn}
+              <label class="switch">
+                <input type="checkbox" ${w.available ? 'checked' : ''} onchange="toggleAvail(${idx}, this.checked)">
+                <span class="slider"></span>
+              </label>
+            </div>
           </div>`;
       });
     });
 
     container.innerHTML = htmlOut || '<p style="text-align:center;color:var(--muted);padding:30px;">Nessun vino trovato.</p>';
+  }
+
+  function decrementStock(idx) {
+    const cur = Number(wines[idx].stock || 0);
+    if (cur <= 0) return;
+    const next = cur - 1;
+    wines[idx].stock = next;
+    if (next === 0) {
+      wines[idx].available = false;
+      showToast(`${wines[idx].name}: esaurito (spento in carta)`);
+    } else {
+      showToast(`${wines[idx].name}: rimaste ${next} bt.`);
+    }
+    markDirty(true);
+    renderList();
   }
 
   function toggleAvail(idx, state) {
@@ -568,7 +638,7 @@
     document.getElementById('editIndex').value = isNew ? '' : idx;
     document.getElementById('btnDeleteWine').style.display = isNew ? 'none' : 'block';
 
-    const w = isNew ? { name: '', producer: '', year: '', price: '', category: WEB_CFG.categories[0] || '', region: '', grape: '', available: true } : wines[idx];
+    const w = isNew ? { name: '', producer: '', year: '', price: '', category: WEB_CFG.categories[0] || '', region: '', grape: '', stock: '', available: true } : wines[idx];
     document.getElementById('fName').value = w.name || '';
     document.getElementById('fProducer').value = w.producer || '';
     document.getElementById('fYear').value = (w.year && w.year !== 's.a.') ? w.year : '';
@@ -576,6 +646,7 @@
     document.getElementById('fCategory').value = w.category || '';
     document.getElementById('fRegion').value = w.region || '';
     document.getElementById('fGrape').value = w.grape || '';
+    document.getElementById('fStock').value = (w.stock !== null && w.stock !== undefined) ? w.stock : '';
     document.getElementById('fAvailable').checked = !!w.available;
 
     document.getElementById('editorModal').classList.add('open');
@@ -592,6 +663,14 @@
     const yearRaw = document.getElementById('fYear').value.trim();
     const yearVal = yearRaw === '' ? 's.a.' : (/^\d+$/.test(yearRaw) ? parseInt(yearRaw, 10) : yearRaw);
 
+    const stockRaw = document.getElementById('fStock').value.trim();
+    const stockVal = stockRaw === '' ? null : Math.max(0, parseInt(stockRaw, 10));
+
+    let availVal = document.getElementById('fAvailable').checked;
+    if (stockVal !== null && stockVal === 0) {
+      availVal = false;
+    }
+
     const idxStr = document.getElementById('editIndex').value;
     const isNew = (idxStr === '');
     const existing = isNew ? {} : wines[parseInt(idxStr, 10)];
@@ -605,8 +684,14 @@
       category: document.getElementById('fCategory').value.trim() || 'Altri',
       region: document.getElementById('fRegion').value.trim(),
       grape: document.getElementById('fGrape').value.trim(),
-      available: document.getElementById('fAvailable').checked
+      available: availVal
     };
+
+    if (stockVal !== null && !isNaN(stockVal)) {
+      obj.stock = stockVal;
+    } else {
+      delete obj.stock;
+    }
 
     if (isNew) {
       wines.push(obj);
